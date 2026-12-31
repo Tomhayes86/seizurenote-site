@@ -20,3 +20,4 @@ a { color: #2f5540; }
 .on-computer { display: none; }
 @media (hover: hover) and (pointer: fine) { .on-phone { display: none; } .on-computer { display: block; } }
 @media (prefers-color-scheme: dark) { .big-button { background: #a9cbb3; color: #17201b; } .share-icon { color: #6aa5ff; } }
+.site-link { margin-top: 32px; word-break: break-all; }
