@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <script type="module" crossorigin src="./assets/polyfills-FB8gkGZI.js"></script>
+
+    <script>(function(){
+var d=document.documentElement,ls=function(k){try{return localStorage.getItem(k)}catch(e){return null}};
+if(ls('lull-look')==='solid')d.setAttribute('data-look','solid');
+var f=ls('lull-font');if(f==='easy'||f==='clean'||f==='classic')d.setAttribute('data-font',f);
+var tc=ls('lull-tcol');if(tc==='warm'||tc==='sunset'||tc==='strong')d.setAttribute('data-tcol',tc);
+var t=ls('lull-title');if(t==='left'||t==='right')d.setAttribute('data-title',t);
+window.lullPal=ls('lull-pal')||'auto';window.lullMode=ls('lull-mode')||'auto';
+function sunTimes(now){var lat=-37.81,lng=144.96,y=now.getFullYear(),m=now.getMonth(),dd=now.getDate(),n=Math.round((Date.UTC(y,m,dd)-Date.UTC(y,0,0))/864e5),g=2*Math.PI/365*(n-1),
+ eq=229.18*(0.000075+0.001868*Math.cos(g)-0.032077*Math.sin(g)-0.014615*Math.cos(2*g)-0.040849*Math.sin(2*g)),
+ de=0.006918-0.399912*Math.cos(g)+0.070257*Math.sin(g)-0.006758*Math.cos(2*g)+0.000907*Math.sin(2*g)-0.002697*Math.cos(3*g)+0.00148*Math.sin(3*g),r=Math.PI/180,
+ ha=Math.acos(Math.max(-1,Math.min(1,Math.cos(90.833*r)/(Math.cos(lat*r)*Math.cos(de))-Math.tan(lat*r)*Math.tan(de))))/r,u=Date.UTC(y,m,dd);
+ return{rise:u+(720-4*(lng+ha)-eq)*6e4,set:u+(720-4*(lng-ha)-eq)*6e4}}
+var mq=window.matchMedia?matchMedia('(prefers-color-scheme: dark)'):null;
+function sysDark(){var th=d.getAttribute('data-theme');if(th==='dark')return true;if(th==='light')return false;return !!(mq&&mq.matches)}
+function applyPal(){var p=window.lullPal||'auto',m=window.lullMode||'auto',dark;
+ if(p==='auto'){var now=new Date(),tt=+now,s=sunTimes(now),H=36e5;window.lullSun=s;
+  if(tt<s.rise-H/2||tt>s.set+H/2){p='night';d.setAttribute('data-sky','night')}
+  else{var fr=(tt-(s.rise-H/2))/(s.set-s.rise+H);p=fr<1/3?'sage':fr<2/3?'ocean':'lav';d.setAttribute('data-sky','day')}}
+ else d.removeAttribute('data-sky');
+ if(d.getAttribute('data-sky')==='night'&&m==='auto')dark=true;else dark=m==='dark'?true:m==='light'?false:sysDark();
+ d.setAttribute('data-pal',p);
+ if(dark)d.classList.add('dk');else d.classList.remove('dk');
+ var mt=document.querySelector('meta[name=theme-color]');if(mt)mt.setAttribute('content',getComputedStyle(d).getPropertyValue('--plum').trim()||'#3E6B4F')}
+window.applyPal=applyPal;window.sunTimes=sunTimes;applyPal();
+setInterval(applyPal,60000);
+document.addEventListener('visibilitychange',function(){if(!document.hidden)applyPal()});
+if(mq){if(mq.addEventListener)mq.addEventListener('change',applyPal);else if(mq.addListener)mq.addListener(applyPal)}
+try{new MutationObserver(applyPal).observe(d,{attributes:true,attributeFilter:['data-theme']})}catch(e){}
+})();
+</script>
+
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#3E6B4F" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="SeizureNote" />
+    <meta name="robots" content="noindex" />
+    <link rel="apple-touch-icon" href="../icon-180.png" />
+    <link rel="manifest" href="../manifest.webmanifest" />
+    <title>SeizureNote</title>
+    <script type="module" crossorigin src="./assets/index-ClphheoX.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-C2k4Uy24.css">
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript>SeizureNote needs JavaScript turned on in Safari settings.</noscript>
+  </body>
+</html>

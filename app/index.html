@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#3E6B4F">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="SeizureNote">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<title>SeizureNote</title>
+<style>body{margin:0;background:#f7f0e3;color:#22302a;font:17px/1.5 -apple-system,sans-serif;display:flex;min-height:100vh;align-items:center;justify-content:center;text-align:center;padding:24px;box-sizing:border-box}</style>
+<script>
+  // Picks the build this device can run: "new" for iOS 15 and later, "old" for iOS 12 to 14,
+  // "oldest" for iOS 8 to 11. All keep the diary in the same place, so nothing is lost when a
+  // device is updated and moves to another build. Written in old-style JavaScript so iOS 8 can run it.
+  (function () {
+    var build = "oldest";
+    try { new Function("async function* g() {}"); build = "old"; } catch (e) {}
+    if (build === "old") {
+      try {
+        new Function("class A { #x() { return 1; } } return [1]?.at(0) ?? 0;");
+        if (typeof CSS !== "undefined" && CSS.supports && CSS.supports("aspect-ratio: 1")) build = "new";
+      } catch (e) {}
+    }
+    location.replace(build + "/" + location.hash);
+  })();
+</script>
+</head>
+<body>
+<p>Opening SeizureNote…<br><a href="oldest/">Tap here if it doesn't open.</a></p>
+</body>
+</html>
