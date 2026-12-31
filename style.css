@@ -12,3 +12,11 @@ a { color: #2f5540; }
 }
 .links { list-style: none; padding: 0; margin: 24px 0; }
 .links li { margin: 10px 0; font-size: 19px; }
+.big-button { display: block; text-align: center; background: #2f5540; color: #fff; text-decoration: none; font-size: 20px; font-weight: 700; padding: 16px 20px; border-radius: 16px; margin: 24px 0 8px; }
+.steps li { margin: 8px 0; }
+.share-icon { width: 22px; height: 22px; vertical-align: -5px; color: #2f6fd6; }
+.qr { display: block; margin: 12px 0; border-radius: 12px; background: #fff; padding: 8px; }
+/* Phones and tablets see the button and steps; computers (a mouse or trackpad) see the code to scan. */
+.on-computer { display: none; }
+@media (hover: hover) and (pointer: fine) { .on-phone { display: none; } .on-computer { display: block; } }
+@media (prefers-color-scheme: dark) { .big-button { background: #a9cbb3; color: #17201b; } .share-icon { color: #6aa5ff; } }
