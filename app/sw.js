@@ -2,7 +2,7 @@
 // the diary itself stays in the page's storage and never passes through here.
 var ASKED = new URL(self.location.href).searchParams.get("build");
 var BUILD = ASKED === "old" || ASKED === "oldest" ? ASKED : "new";
-var CACHE = "seizurenote-" + BUILD + "-20270101054811";
+var CACHE = "seizurenote-" + BUILD + "-20270102062652";
 
 self.addEventListener("install", function (event) {
   event.waitUntil(
